@@ -1,8 +1,8 @@
-import { create } from "zustand"
-import { signOut } from "firebase/auth"
-import { auth } from "@/lib/firebase"
+import { create } from "zustand";
+import { signOut } from "firebase/auth";
+import { auth } from "@/lib/firebase";
 
-type Role = "admin" | "buyer" | null
+type Role = "admin" | "buyer" | null;
 
 interface User {
   displayName: string;
@@ -38,7 +38,9 @@ export const useAuth = create<AuthState>((set) => ({
     set({ user: nextUser, loading: false });
   },
   logout: () => {
-    signOut(auth).catch(() => {});
+    if (auth) {
+      signOut(auth).catch(() => {});
+    }
     localStorage.removeItem(LOCAL_AUTH_KEY);
     document.getElementById("tawk-script")?.remove();
     const iframe = document.querySelector("iframe[src*='tawk']");
